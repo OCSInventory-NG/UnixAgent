@@ -27,10 +27,7 @@ sub run {
     my $params = shift;
     my $common = $params->{common};
     my @repository=`LANG=C yum -v repolist 2>/dev/null`;
-    push @repository, "\n";
-
-    for (my $i=0;$i<$#repository;$i++){
-        my $line=$repository[$i];
+    foreach my $line (@repository, "\n") {
         if ($line =~ /^$/ && $repo_name && $repo_filename) {
             $common->addRepo({
                 BASEURL => $repo_baseurl,

@@ -25,8 +25,7 @@ sub run {
     my $common = $params->{common};
     my @repository=`LANG=C dnf -v repolist 2>/dev/null`;
 
-    for (my $i=0;$i<$#repository;$i++){
-         my $line=$repository[$i];
+    foreach my $line (@repository, "\n") {
          if ($line =~ /^$/ && $repo_name && $repo_filename) {
             $common->addRepo({
                 BASEURL => $repo_baseurl,
